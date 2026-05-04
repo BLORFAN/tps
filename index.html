@@ -1,0 +1,1119 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pack Simulateurs STI2D - Lycée ORT</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#0f172a;
+    color:white;
+}
+header{
+    text-align:center;
+    padding:15px;
+    background:#111827;
+    font-size:28px;
+    font-weight:bold;
+    box-shadow:0 2px 10px rgba(0,0,0,0.4);
+}
+.tabs{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    padding:15px;
+    background:#1e293b;
+}
+.tab-btn{
+    padding:12px 18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+    background:#2563eb;
+    color:white;
+    transition:0.3s;
+}
+.tab-btn:hover{
+    background:#1d4ed8;
+}
+.tab-btn.active{
+    background:#16a34a;
+}
+.tab-content{
+    width:100%;
+    height:calc(100vh - 170px);
+}
+iframe{
+    width:100%;
+    height:100%;
+    border:none;
+    background:white;
+}
+.footer{
+    position:fixed;
+    bottom:10px;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(0,0,0,0.6);
+    padding:8px 18px;
+    border-radius:12px;
+    font-size:20px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<header>Pack des 4 Simulateurs STI2D</header>
+
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab(0)">Station Météo</button><button class="tab-btn " onclick="showTab(1)">Distributeur Intelligent</button><button class="tab-btn " onclick="showTab(2)">Tracker Solaire MPPT</button><button class="tab-btn " onclick="showTab(3)">Barrière Automatique</button>
+</div>
+
+
+    <div id="tab0" class="tab-content" style="display:block;">
+        <iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;title&gt;Simulateur 3D - TP SIN28 Station Météo - Lycée ORT &lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(#7fc8ff 0%, #dff5ff 58%, #79b85b 58%, #4c8b3b 100%);
+}
+#scene{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    perspective:900px;
+}
+#title{
+    position:absolute;
+    top:12px;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(255,255,255,.88);
+    padding:10px 22px;
+    border-radius:16px;
+    font-weight:700;
+    color:#083b66;
+    box-shadow:0 5px 18px rgba(0,0,0,.22);
+}
+#rainArea{
+    position:absolute;
+    width:100%;
+    height:58%;
+    pointer-events:none;
+    overflow:hidden;
+}
+.drop{
+    position:absolute;
+    top:-25px;
+    width:3px;
+    height:18px;
+    background:rgba(0,80,255,.55);
+    border-radius:50%;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    to{transform:translateY(62vh)}
+}
+#weatherStation{
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:760px;
+    height:430px;
+    transform:translate(-50%,-45%) rotateX(8deg);
+    transform-style:preserve-3d;
+}
+#mast{
+    position:absolute;
+    left:150px;
+    top:80px;
+    width:18px;
+    height:270px;
+    background:linear-gradient(90deg,#777,#eee,#777);
+    border-radius:10px;
+    box-shadow:10px 15px 25px rgba(0,0,0,.25);
+}
+#anemometer{
+    position:absolute;
+    left:82px;
+    top:48px;
+    width:150px;
+    height:150px;
+}
+#hub{
+    position:absolute;
+    left:65px;
+    top:65px;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:#333;
+    z-index:2;
+}
+.cupArm{
+    position:absolute;
+    left:73px;
+    top:73px;
+    width:62px;
+    height:6px;
+    background:#555;
+    transform-origin:left center;
+}
+.cupArm:nth-child(2){transform:rotate(0deg)}
+.cupArm:nth-child(3){transform:rotate(120deg)}
+.cupArm:nth-child(4){transform:rotate(240deg)}
+.cup{
+    position:absolute;
+    right:-13px;
+    top:-10px;
+    width:26px;
+    height:22px;
+    border-radius:50%;
+    background:#e8e8e8;
+    border:2px solid #888;
+}
+#vane{
+    position:absolute;
+    left:80px;
+    top:25px;
+    width:150px;
+    height:35px;
+    transform-origin:75px 18px;
+}
+#arrow{
+    position:absolute;
+    left:15px;
+    top:8px;
+    width:120px;
+    height:8px;
+    background:#d33838;
+}
+#arrow:after{
+    content:&quot;&quot;;
+    position:absolute;
+    right:-18px;
+    top:-8px;
+    border-left:22px solid #d33838;
+    border-top:12px solid transparent;
+    border-bottom:12px solid transparent;
+}
+#rainGauge{
+    position:absolute;
+    left:310px;
+    top:90px;
+    width:170px;
+    height:250px;
+    transform-style:preserve-3d;
+}
+#funnel{
+    position:absolute;
+    left:15px;
+    top:0;
+    width:140px;
+    height:70px;
+    background:linear-gradient(#e9f8ff,#b7d7e5);
+    clip-path:polygon(0 0,100% 0,62% 100%,38% 100%);
+    border:3px solid #5a7d8f;
+}
+#bodyGauge{
+    position:absolute;
+    left:45px;
+    top:65px;
+    width:80px;
+    height:160px;
+    background:rgba(230,245,255,.75);
+    border:4px solid #5a7d8f;
+    border-radius:8px;
+}
+#bucketAxis{
+    position:absolute;
+    left:35px;
+    top:135px;
+    width:100px;
+    height:8px;
+    background:#333;
+    border-radius:8px;
+    z-index:3;
+}
+#bucket{
+    position:absolute;
+    left:36px;
+    top:116px;
+    width:100px;
+    height:45px;
+    transform-origin:50px 24px;
+    transition:transform .22s ease;
+}
+.bhalf{
+    position:absolute;
+    width:48px;
+    height:32px;
+    background:#ffd166;
+    border:3px solid #9a6b00;
+    bottom:0;
+}
+#leftBucket{left:0; border-radius:0 0 6px 18px}
+#rightBucket{right:0; border-radius:0 0 18px 6px}
+#waterStream{
+    position:absolute;
+    left:83px;
+    top:58px;
+    width:8px;
+    height:68px;
+    background:linear-gradient(#49a6ff,#0a6bcd);
+    border-radius:6px;
+    opacity:.8;
+}
+#arduino{
+    position:absolute;
+    left:530px;
+    top:180px;
+    width:170px;
+    height:115px;
+    background:#006b8f;
+    border-radius:14px;
+    border:4px solid #02495f;
+    color:white;
+    padding:12px;
+    box-shadow:12px 16px 22px rgba(0,0,0,.25);
+}
+.pin{
+    display:inline-block;
+    background:#111;
+    color:#fff;
+    border-radius:4px;
+    padding:3px 6px;
+    margin:3px;
+    font-size:12px;
+}
+#lcd{
+    position:absolute;
+    left:515px;
+    top:62px;
+    width:200px;
+    height:86px;
+    background:#1b5e20;
+    border:10px solid #222;
+    border-radius:10px;
+    box-shadow:10px 12px 20px rgba(0,0,0,.28);
+}
+#lcdScreen{
+    margin:8px;
+    height:50px;
+    background:#98fb98;
+    color:#042b04;
+    font-family:&quot;Courier New&quot;, monospace;
+    font-weight:bold;
+    padding:7px;
+    font-size:17px;
+    border-radius:3px;
+}
+.wire{
+    position:absolute;
+    height:5px;
+    background:#ff3333;
+    border-radius:6px;
+    transform-origin:left center;
+    box-shadow:0 0 4px rgba(255,0,0,.55);
+}
+#w1{left:430px;top:205px;width:120px;transform:rotate(15deg)}
+#w2{left:440px;top:118px;width:110px;transform:rotate(-11deg);background:#222}
+#controls{
+    position:absolute;
+    left:16px;
+    bottom:60px;
+    width:330px;
+    background:rgba(255,255,255,.9);
+    padding:14px;
+    border-radius:18px;
+    box-shadow:0 7px 20px rgba(0,0,0,.25);
+}
+button{
+    border:0;
+    padding:10px 14px;
+    margin:5px;
+    border-radius:12px;
+    background:#0866c2;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+button:hover{background:#044f98}
+input{width:100%}
+#panelInfo{
+    position:absolute;
+    right:16px;
+    bottom:60px;
+    width:340px;
+    background:rgba(255,255,255,.9);
+    padding:14px;
+    border-radius:18px;
+    line-height:1.55;
+    box-shadow:0 7px 20px rgba(0,0,0,.25);
+}
+.badge{
+    display:inline-block;
+    background:#e6f2ff;
+    border:1px solid #8bbfff;
+    border-radius:10px;
+    padding:4px 8px;
+    margin:3px;
+}
+#footer{
+    position:absolute;
+    bottom:10px;
+    width:100%;
+    text-align:center;
+    font-size:24px;
+    font-weight:900;
+    color:#002244;
+    text-shadow:0 2px 4px rgba(255,255,255,.8);
+}
+.pulse{
+    animation:pulse .35s ease;
+}
+@keyframes pulse{
+    0%{box-shadow:0 0 0 #fff}
+    50%{box-shadow:0 0 25px #ff0}
+    100%{box-shadow:0 0 0 #fff}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;scene&quot;&gt;
+    &lt;div id=&quot;rainArea&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;title&quot;&gt;TP SIN28 — Simulateur 3D : Station météo avec pluviomètre automatique&lt;/div&gt;
+
+    &lt;div id=&quot;weatherStation&quot;&gt;
+        &lt;div id=&quot;mast&quot;&gt;&lt;/div&gt;
+
+        &lt;div id=&quot;anemometer&quot;&gt;
+            &lt;div id=&quot;hub&quot;&gt;&lt;/div&gt;
+            &lt;div class=&quot;cupArm&quot;&gt;&lt;span class=&quot;cup&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+            &lt;div class=&quot;cupArm&quot;&gt;&lt;span class=&quot;cup&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+            &lt;div class=&quot;cupArm&quot;&gt;&lt;span class=&quot;cup&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div id=&quot;vane&quot;&gt;
+            &lt;div id=&quot;arrow&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div id=&quot;rainGauge&quot;&gt;
+            &lt;div id=&quot;funnel&quot;&gt;&lt;/div&gt;
+            &lt;div id=&quot;waterStream&quot;&gt;&lt;/div&gt;
+            &lt;div id=&quot;bodyGauge&quot;&gt;&lt;/div&gt;
+            &lt;div id=&quot;bucketAxis&quot;&gt;&lt;/div&gt;
+            &lt;div id=&quot;bucket&quot;&gt;
+                &lt;div id=&quot;leftBucket&quot; class=&quot;bhalf&quot;&gt;&lt;/div&gt;
+                &lt;div id=&quot;rightBucket&quot; class=&quot;bhalf&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div id=&quot;lcd&quot;&gt;
+            &lt;div id=&quot;lcdScreen&quot;&gt;Pluie: 0.00 mm&lt;br&gt;Impulsions: 0&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div id=&quot;arduino&quot;&gt;
+            &lt;b&gt;Arduino UNO&lt;/b&gt;&lt;br&gt;
+            &lt;span class=&quot;pin&quot;&gt;D3&lt;/span&gt; Pluviomètre&lt;br&gt;
+            &lt;span class=&quot;pin&quot;&gt;SDA&lt;/span&gt;&lt;span class=&quot;pin&quot;&gt;SCL&lt;/span&gt; LCD I2C&lt;br&gt;
+            &lt;span class=&quot;pin&quot;&gt;10kΩ&lt;/span&gt; Pull-up
+        &lt;/div&gt;
+
+        &lt;div id=&quot;w1&quot; class=&quot;wire&quot;&gt;&lt;/div&gt;
+        &lt;div id=&quot;w2&quot; class=&quot;wire&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;controls&quot;&gt;
+        &lt;b&gt;Simulation de pluie&lt;/b&gt;&lt;br&gt;
+        Intensité de pluie :
+        &lt;input type=&quot;range&quot; id=&quot;rainSlider&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;35&quot;&gt;
+        &lt;button onclick=&quot;manualTip()&quot;&gt;Basculement manuel&lt;/button&gt;
+        &lt;button onclick=&quot;resetRain()&quot;&gt;Remise à zéro&lt;/button&gt;
+        &lt;br&gt;&lt;small&gt;Chaque basculement = impulsion sur D3 = 0,2794 mm&lt;/small&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;panelInfo&quot;&gt;
+        &lt;b&gt;Principe du TP&lt;/b&gt;&lt;br&gt;
+        &lt;span class=&quot;badge&quot;&gt;Auget basculant&lt;/span&gt;
+        &lt;span class=&quot;badge&quot;&gt;Interruption FALLING&lt;/span&gt;
+        &lt;span class=&quot;badge&quot;&gt;Anti-rebond 500 ms&lt;/span&gt;&lt;br&gt;
+        Le pluviomètre remplace la lecture manuelle : l'Arduino compte les impulsions et affiche le cumul de pluie sur le LCD.
+    &lt;/div&gt;
+
+    &lt;div id=&quot;footer&quot;&gt;Lycée ORT &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const rainArea=document.getElementById(&quot;rainArea&quot;);
+const slider=document.getElementById(&quot;rainSlider&quot;);
+const bucket=document.getElementById(&quot;bucket&quot;);
+const lcd=document.getElementById(&quot;lcdScreen&quot;);
+const arduino=document.getElementById(&quot;arduino&quot;);
+const anemometer=document.getElementById(&quot;anemometer&quot;);
+const vane=document.getElementById(&quot;vane&quot;);
+
+let impulses=0;
+let rainMM=0;
+let bucketState=1;
+let lastTip=0;
+let windAngle=0;
+let anemoAngle=0;
+
+for(let i=0;i&lt;85;i++){
+    let d=document.createElement(&quot;div&quot;);
+    d.className=&quot;drop&quot;;
+    d.style.left=Math.random()*100+&quot;%&quot;;
+    d.style.animationDuration=(0.8+Math.random()*1.8)+&quot;s&quot;;
+    d.style.animationDelay=(-Math.random()*2)+&quot;s&quot;;
+    rainArea.appendChild(d);
+}
+
+function updateLCD(){
+    lcd.innerHTML=&quot;Pluie: &quot;+rainMM.toFixed(2)+&quot; mm&lt;br&gt;Impulsions: &quot;+impulses;
+}
+function tipBucket(){
+    let now=Date.now();
+    if(now-lastTip&lt;500) return; // anti-rebond TP
+    lastTip=now;
+    impulses++;
+    rainMM=impulses*0.2794;
+    bucketState*=-1;
+    bucket.style.transform=&quot;rotate(&quot;+(bucketState*18)+&quot;deg)&quot;;
+    arduino.classList.remove(&quot;pulse&quot;);
+    void arduino.offsetWidth;
+    arduino.classList.add(&quot;pulse&quot;);
+    updateLCD();
+}
+function manualTip(){
+    tipBucket();
+}
+function resetRain(){
+    impulses=0;
+    rainMM=0;
+    updateLCD();
+}
+function animate(){
+    let intensity=parseInt(slider.value);
+    rainArea.style.opacity=0.15+intensity/100;
+
+    // pluviomètre automatique : plus l'intensité est forte, plus les basculements sont fréquents
+    if(intensity&gt;0 &amp;&amp; Math.random()&lt;intensity/2200){
+        tipBucket();
+    }
+
+    // anémomètre et girouette pour montrer la station météo complète
+    anemoAngle += 1 + intensity/25;
+    anemometer.style.transform=&quot;rotate(&quot;+anemoAngle+&quot;deg)&quot;;
+    windAngle += 0.15;
+    vane.style.transform=&quot;rotate(&quot;+(20*Math.sin(windAngle/40))+&quot;deg)&quot;;
+
+    requestAnimationFrame(animate);
+}
+updateLCD();
+animate();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+    </div>
+    
+    <div id="tab1" class="tab-content" style="display:none;">
+        <iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;title&gt;Chat Animé Réaliste - Lycée ORT &lt;/title&gt;
+&lt;style&gt;
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial;
+background:linear-gradient(#d9f0ff,#ffffff 60%,#8ec56d 60%);
+}
+#scene{
+position:relative;
+width:100vw;
+height:100vh;
+perspective:1200px;
+}
+#feeder{
+position:absolute;
+right:140px;
+bottom:120px;
+width:320px;
+height:220px;
+}
+#base{
+position:absolute;
+width:260px;
+height:140px;
+background:#d8d8d8;
+border:5px solid #777;
+border-radius:20px;
+bottom:0;
+left:20px;
+}
+#door{
+position:absolute;
+width:120px;
+height:12px;
+background:#555;
+left:70px;
+top:22px;
+transform-origin:left center;
+transition:0.2s;
+}
+#servo{
+position:absolute;
+width:55px;
+height:55px;
+background:#0066aa;
+border-radius:10px;
+top:0;
+left:190px;
+color:white;
+text-align:center;
+line-height:55px;
+font-size:12px;
+}
+#bowl{
+position:absolute;
+width:110px;
+height:40px;
+background:#777;
+border-radius:50%;
+bottom:25px;
+left:75px;
+}
+#food{
+position:absolute;
+width:85px;
+height:18px;
+background:#7b4a12;
+border-radius:50%;
+bottom:10px;
+left:12px;
+}
+
+#cat{
+position:absolute;
+left:20px;
+bottom:105px;
+width:260px;
+transition:left 4s linear, transform 2s;
+transform-style:preserve-3d;
+}
+
+.walk{
+animation:walk 0.4s infinite alternate;
+}
+@keyframes walk{
+0%{transform:translateY(0px)}
+100%{transform:translateY(-4px)}
+}
+
+#info{
+position:absolute;
+top:20px;
+left:20px;
+background:rgba(255,255,255,0.92);
+padding:15px;
+border-radius:14px;
+width:350px;
+line-height:1.7;
+}
+button{
+padding:10px 16px;
+border:none;
+border-radius:10px;
+margin:5px;
+background:#0066cc;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+button:hover{background:#004f99}
+#footer{
+position:absolute;
+bottom:10px;
+width:100%;
+text-align:center;
+font-size:24px;
+font-weight:bold;
+color:#002244;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div id=&quot;scene&quot;&gt;
+
+&lt;div id=&quot;cat&quot;&gt;
+
+&lt;svg width=&quot;260&quot; height=&quot;170&quot; viewBox=&quot;0 0 260 170&quot;&gt;
+
+&lt;!-- queue --&gt;
+&lt;path d=&quot;M225 80 Q260 20 235 0&quot; stroke=&quot;#c78545&quot; stroke-width=&quot;16&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/&gt;
+
+&lt;!-- corps --&gt;
+&lt;ellipse cx=&quot;150&quot; cy=&quot;95&quot; rx=&quot;70&quot; ry=&quot;45&quot; fill=&quot;#d49557&quot;/&gt;
+&lt;ellipse cx=&quot;150&quot; cy=&quot;105&quot; rx=&quot;60&quot; ry=&quot;32&quot; fill=&quot;#e5b27a&quot;/&gt;
+
+&lt;!-- pattes --&gt;
+&lt;rect x=&quot;105&quot; y=&quot;118&quot; width=&quot;18&quot; height=&quot;38&quot; rx=&quot;8&quot; fill=&quot;#d49557&quot;/&gt;
+&lt;rect x=&quot;138&quot; y=&quot;118&quot; width=&quot;18&quot; height=&quot;38&quot; rx=&quot;8&quot; fill=&quot;#d49557&quot;/&gt;
+&lt;rect x=&quot;170&quot; y=&quot;118&quot; width=&quot;18&quot; height=&quot;38&quot; rx=&quot;8&quot; fill=&quot;#d49557&quot;/&gt;
+&lt;rect x=&quot;82&quot; y=&quot;118&quot; width=&quot;18&quot; height=&quot;38&quot; rx=&quot;8&quot; fill=&quot;#d49557&quot;/&gt;
+
+&lt;!-- tête --&gt;
+&lt;circle cx=&quot;72&quot; cy=&quot;80&quot; r=&quot;40&quot; fill=&quot;#d49557&quot;/&gt;
+
+&lt;!-- oreilles --&gt;
+&lt;polygon points=&quot;42,52 55,18 68,50&quot; fill=&quot;#d49557&quot;/&gt;
+&lt;polygon points=&quot;78,50 95,18 104,55&quot; fill=&quot;#d49557&quot;/&gt;
+
+&lt;!-- intérieur oreilles --&gt;
+&lt;polygon points=&quot;50,48 57,28 64,48&quot; fill=&quot;#ffb6b6&quot;/&gt;
+&lt;polygon points=&quot;84,48 92,28 98,50&quot; fill=&quot;#ffb6b6&quot;/&gt;
+
+&lt;!-- yeux --&gt;
+&lt;ellipse cx=&quot;60&quot; cy=&quot;80&quot; rx=&quot;5&quot; ry=&quot;8&quot; fill=&quot;#111&quot;/&gt;
+&lt;ellipse cx=&quot;85&quot; cy=&quot;80&quot; rx=&quot;5&quot; ry=&quot;8&quot; fill=&quot;#111&quot;/&gt;
+
+&lt;!-- nez --&gt;
+&lt;polygon points=&quot;72,92 66,98 78,98&quot; fill=&quot;#ff8da1&quot;/&gt;
+
+&lt;!-- bouche --&gt;
+&lt;path d=&quot;M72 98 Q68 104 62 104&quot; stroke=&quot;#222&quot; stroke-width=&quot;2&quot; fill=&quot;none&quot;/&gt;
+&lt;path d=&quot;M72 98 Q76 104 82 104&quot; stroke=&quot;#222&quot; stroke-width=&quot;2&quot; fill=&quot;none&quot;/&gt;
+
+&lt;!-- moustaches --&gt;
+&lt;line x1=&quot;38&quot; y1=&quot;92&quot; x2=&quot;62&quot; y2=&quot;95&quot; stroke=&quot;#222&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;line x1=&quot;38&quot; y1=&quot;100&quot; x2=&quot;62&quot; y2=&quot;100&quot; stroke=&quot;#222&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;line x1=&quot;82&quot; y1=&quot;95&quot; x2=&quot;110&quot; y2=&quot;92&quot; stroke=&quot;#222&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;line x1=&quot;82&quot; y1=&quot;100&quot; x2=&quot;110&quot; y2=&quot;102&quot; stroke=&quot;#222&quot; stroke-width=&quot;2&quot;/&gt;
+
+&lt;!-- collier --&gt;
+&lt;rect x=&quot;38&quot; y=&quot;105&quot; width=&quot;70&quot; height=&quot;8&quot; rx=&quot;5&quot; fill=&quot;red&quot;/&gt;
+
+&lt;!-- RFID --&gt;
+&lt;circle cx=&quot;72&quot; cy=&quot;109&quot; r=&quot;8&quot; fill=&quot;#00e5ff&quot;&gt;
+&lt;animate attributeName=&quot;r&quot; values=&quot;8;11;8&quot; dur=&quot;1s&quot; repeatCount=&quot;indefinite&quot;/&gt;
+&lt;/circle&gt;
+
+&lt;/svg&gt;
+&lt;/div&gt;
+
+&lt;div id=&quot;feeder&quot;&gt;
+&lt;div id=&quot;servo&quot;&gt;SERVO&lt;/div&gt;
+&lt;div id=&quot;door&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;base&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;bowl&quot;&gt;
+&lt;div id=&quot;food&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div id=&quot;info&quot;&gt;
+&lt;b&gt;TP SIN43 — Distributeur intelligent&lt;/b&gt;&lt;br&gt;
+Etat : &lt;span id=&quot;etat&quot;&gt;FERMÉ&lt;/span&gt;&lt;br&gt;
+RFID détecté : &lt;span id=&quot;rfid&quot;&gt;NON&lt;/span&gt;&lt;br&gt;
+Angle servo : &lt;span id=&quot;angle&quot;&gt;0&lt;/span&gt;°&lt;br&gt;&lt;br&gt;
+
+&lt;button onclick=&quot;approach()&quot;&gt;Approcher le chat&lt;/button&gt;
+&lt;button onclick=&quot;leave()&quot;&gt;Éloigner le chat&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div id=&quot;footer&quot;&gt;Lycée ORT &lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+let near=false;
+let angle=0;
+
+const cat=document.getElementById(&quot;cat&quot;);
+const door=document.getElementById(&quot;door&quot;);
+
+function animate(){
+
+if(near){
+
+if(angle&lt;90) angle+=1.5;
+
+document.getElementById(&quot;etat&quot;).innerHTML=&quot;OUVERT&quot;;
+document.getElementById(&quot;rfid&quot;).innerHTML=&quot;OUI&quot;;
+
+}else{
+
+if(angle&gt;0) angle-=1.5;
+
+if(angle&lt;2)
+document.getElementById(&quot;etat&quot;).innerHTML=&quot;FERMÉ&quot;;
+else
+document.getElementById(&quot;etat&quot;).innerHTML=&quot;FERMETURE&quot;;
+
+document.getElementById(&quot;rfid&quot;).innerHTML=&quot;NON&quot;;
+}
+
+door.style.transform=&quot;rotate(&quot;+(-angle)+&quot;deg)&quot;;
+document.getElementById(&quot;angle&quot;).innerHTML=Math.round(angle);
+
+requestAnimationFrame(animate);
+}
+
+function approach(){
+
+near=true;
+
+cat.classList.add(&quot;walk&quot;);
+
+/* rotation vers distributeur */
+cat.style.transform=&quot;rotateY(0deg)&quot;;
+
+/* déplacement progressif */
+cat.style.left=&quot;650px&quot;;
+
+}
+
+function leave(){
+
+near=false;
+
+/* tourne vers gauche */
+cat.style.transform=&quot;rotateY(180deg)&quot;;
+
+cat.style.left=&quot;20px&quot;;
+
+setTimeout(()=&gt;{
+cat.classList.remove(&quot;walk&quot;);
+cat.style.transform=&quot;rotateY(0deg)&quot;;
+},4000);
+
+}
+
+animate();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+    </div>
+    
+    <div id="tab2" class="tab-content" style="display:none;">
+        <iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;title&gt;Tracker Solaire 3D - Lycée ORT &lt;/title&gt;
+&lt;style&gt;
+body{
+    margin:0;
+    overflow:hidden;
+    background:linear-gradient(#87ceeb,#dff6ff);
+    font-family:Arial;
+}
+#scene{
+    position:relative;
+    width:100vw;
+    height:100vh;
+}
+#sun{
+    position:absolute;
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:radial-gradient(circle,#fff799,#ffb300);
+    box-shadow:0 0 60px #ffd54f;
+    left:80px;
+    top:120px;
+}
+#tracker{
+    position:absolute;
+    left:50%;
+    top:55%;
+    width:300px;
+    height:300px;
+    transform-style:preserve-3d;
+    transform:translate(-50%,-50%);
+}
+#base{
+    position:absolute;
+    width:120px;
+    height:120px;
+    background:#666;
+    border-radius:50%;
+    left:90px;
+    top:160px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.5);
+}
+#arm{
+    position:absolute;
+    width:12px;
+    height:120px;
+    background:#444;
+    left:144px;
+    top:80px;
+    transform-origin:bottom center;
+}
+#panel{
+    position:absolute;
+    width:180px;
+    height:100px;
+    background:
+      repeating-linear-gradient(
+      90deg,
+      #0b1e3d 0px,
+      #153c73 20px,
+      #0b1e3d 22px);
+    border:5px solid silver;
+    border-radius:8px;
+    left:60px;
+    top:40px;
+    transform-origin:center center;
+    box-shadow:0 10px 20px rgba(0,0,0,0.4);
+}
+.ldr{
+    position:absolute;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:red;
+    top:40px;
+}
+#ldrLeft{ left:20px; }
+#ldrRight{ right:20px; }
+
+#info{
+    position:absolute;
+    top:15px;
+    left:15px;
+    background:rgba(255,255,255,0.85);
+    padding:12px;
+    border-radius:12px;
+    font-size:16px;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+#footer{
+    position:absolute;
+    bottom:10px;
+    width:100%;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    color:#002244;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div id=&quot;scene&quot;&gt;
+    &lt;div id=&quot;sun&quot;&gt;&lt;/div&gt;
+
+    &lt;div id=&quot;tracker&quot;&gt;
+        &lt;div id=&quot;base&quot;&gt;&lt;/div&gt;
+        &lt;div id=&quot;arm&quot;&gt;&lt;/div&gt;
+        &lt;div id=&quot;panel&quot;&gt;
+            &lt;div id=&quot;ldrLeft&quot; class=&quot;ldr&quot;&gt;&lt;/div&gt;
+            &lt;div id=&quot;ldrRight&quot; class=&quot;ldr&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;info&quot;&gt;
+        &lt;b&gt;TP Tracker Solaire&lt;/b&gt;&lt;br&gt;
+        LDR Gauche : &lt;span id=&quot;v1&quot;&gt;0&lt;/span&gt;&lt;br&gt;
+        LDR Droite : &lt;span id=&quot;v2&quot;&gt;0&lt;/span&gt;&lt;br&gt;
+        Angle panneau : &lt;span id=&quot;ang&quot;&gt;0&lt;/span&gt;°
+    &lt;/div&gt;
+
+    &lt;div id=&quot;footer&quot;&gt;Lycée ORT &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const sun = document.getElementById(&quot;sun&quot;);
+const tracker = document.getElementById(&quot;tracker&quot;);
+const panel = document.getElementById(&quot;panel&quot;);
+const arm = document.getElementById(&quot;arm&quot;);
+
+const v1 = document.getElementById(&quot;v1&quot;);
+const v2 = document.getElementById(&quot;v2&quot;);
+const angTxt = document.getElementById(&quot;ang&quot;);
+
+let t = 0;
+let panelAngle = -60;
+
+function animate(){
+
+    // Mouvement réel du soleil
+    let sunX = 100 + (window.innerWidth-200)*(0.5+0.45*Math.sin(t));
+    let sunY = 80 + 180*Math.cos(t);
+
+    sun.style.left = sunX + &quot;px&quot;;
+    sun.style.top = sunY + &quot;px&quot;;
+
+    // Position panneau
+    let trackerRect = tracker.getBoundingClientRect();
+    let centerX = trackerRect.left + 150;
+    let centerY = trackerRect.top + 90;
+
+    // Angle soleil depuis panneau
+    let dx = sunX - centerX;
+    let dy = sunY - centerY;
+
+    let targetAngle = Math.atan2(dx,-dy) * 180/Math.PI;
+
+    // Simuler 2 LDR
+    let error = targetAngle - panelAngle;
+
+    let ldrLeft = 500 + error*5;
+    let ldrRight = 500 - error*5;
+
+    ldrLeft = Math.max(0,Math.min(1023,Math.round(ldrLeft)));
+    ldrRight = Math.max(0,Math.min(1023,Math.round(ldrRight)));
+
+    // Algorithme Arduino du TP
+    if(ldrLeft - ldrRight &gt; 20){
+        panelAngle += 0.8;
+    }
+    else if(ldrLeft - ldrRight &lt; -20){
+        panelAngle -= 0.8;
+    }
+
+    // Limites
+    if(panelAngle &gt; 90) panelAngle = 90;
+    if(panelAngle &lt; -90) panelAngle = -90;
+
+    // Rotation réelle du panneau vers le soleil
+    panel.style.transform = &quot;rotate(&quot; + panelAngle + &quot;deg)&quot;;
+    arm.style.transform = &quot;rotate(&quot; + panelAngle + &quot;deg)&quot;;
+
+    v1.innerHTML = ldrLeft;
+    v2.innerHTML = ldrRight;
+    angTxt.innerHTML = panelAngle.toFixed(1);
+
+    t += 0.003;
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+    </div>
+    
+    <div id="tab3" class="tab-content" style="display:none;">
+        <iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot; /&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+&lt;title&gt;Simulateur 3D – Barrière Automatique STI2D SIN&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#0b1020;--panel:#101a33;--cyan:#27d6ff;--green:#45ff8a;--red:#ff4d6d;--yellow:#ffd166;--text:#f3f7ff;--muted:#9fb0d0;}
+*{box-sizing:border-box} body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:radial-gradient(circle at top,#18264b,#07101f 65%);color:var(--text);overflow-x:hidden}.app{display:grid;grid-template-columns:1fr 360px;gap:16px;min-height:100vh;padding:16px}.stage-wrap{background:linear-gradient(180deg,#17234a,#0c1429);border:1px solid #30446f;border-radius:24px;box-shadow:0 20px 60px #0009;position:relative;overflow:hidden;min-height:720px}.title{position:absolute;top:18px;left:22px;z-index:5}.title h1{margin:0;font-size:25px}.title p{margin:5px 0;color:var(--muted)}.scene{position:absolute;left:50%;top:53%;width:900px;height:560px;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-35deg);perspective:1100px}.floor{position:absolute;inset:0;background:linear-gradient(90deg,#26324a 0 24%,#222 24% 76%,#26324a 76%);border-radius:20px;box-shadow:inset 0 0 0 5px #3a4969,0 20px 60px #000;transform:translateZ(-8px)}.road-line{position:absolute;left:440px;top:20px;width:18px;height:520px;background:repeating-linear-gradient(180deg,#fff 0 42px,transparent 42px 78px);opacity:.8}.zone{position:absolute;left:250px;top:170px;width:400px;height:180px;border:5px dashed var(--cyan);border-radius:18px;background:#27d6ff16;box-shadow:0 0 28px #27d6ff55}.zone-label{position:absolute;left:285px;top:145px;color:#bff5ff;font-weight:700}.barrier-base{position:absolute;left:625px;top:240px;width:60px;height:60px;background:#333;border:4px solid #9aa;transform:translateZ(20px);border-radius:10px}.barrier-arm{position:absolute;left:640px;top:265px;width:245px;height:24px;background:repeating-linear-gradient(90deg,#f8f8f8 0 30px,#e6344a 30px 60px);border:3px solid #fff;border-radius:12px;transform-origin:15px center;transform:translateZ(48px) rotateZ(0deg);transition:transform 1.2s cubic-bezier(.2,.9,.2,1);box-shadow:0 8px 10px #0008}.barrier-arm.open{transform:translateZ(48px) rotateZ(-82deg)}.sensor{position:absolute;left:285px;top:380px;width:64px;height:48px;background:#172d44;border:3px solid var(--cyan);border-radius:12px;transform:translateZ(35px);box-shadow:0 0 18px #27d6ff99}.sensor::after{content:'F5-250';position:absolute;top:50px;left:-6px;color:#bff5ff;font-weight:bold}.beam{position:absolute;left:315px;top:210px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#27d6ff50,#27d6ff10 45%,transparent 70%);transform:translateZ(15px);opacity:.35;animation:pulse 1.3s infinite}.camera{position:absolute;left:455px;top:108px;width:82px;height:52px;background:#151923;border:4px solid #ccd4e0;border-radius:14px;transform:translateZ(70px);box-shadow:0 0 12px #fff8}.camera::after{content:'CAM';position:absolute;left:18px;top:12px;color:#fff;font-weight:bold}.cam-ray{position:absolute;left:350px;top:165px;width:280px;height:130px;background:linear-gradient(90deg,#ffd16633,transparent);clip-path:polygon(0 45%,100% 0,100% 100%);transform:translateZ(30px);opacity:.2}.arduino{position:absolute;left:90px;top:80px;width:140px;height:100px;background:#087b8a;border:4px solid #9be8ef;border-radius:12px;transform:translateZ(28px);box-shadow:0 8px 20px #0008}.arduino b{display:block;text-align:center;margin-top:32px}.wire{position:absolute;height:5px;background:linear-gradient(90deg,#f6d365,#fda085);border-radius:10px;transform:translateZ(22px);opacity:.85}.w1{left:200px;top:130px;width:280px;transform:translateZ(22px) rotateZ(8deg)}.w2{left:220px;top:170px;width:445px;transform:translateZ(22px) rotateZ(15deg)}.w3{left:150px;top:170px;width:210px;transform:translateZ(22px) rotateZ(52deg)}.led{position:absolute;width:44px;height:44px;border-radius:50%;transform:translateZ(45px);border:4px solid #fff;background:#555;box-shadow:0 0 6px #000}.led.green{left:710px;top:155px}.led.red{left:710px;top:215px}.led.on.green{background:var(--green);box-shadow:0 0 26px var(--green)}.led.on.red{background:var(--red);box-shadow:0 0 26px var(--red)}.car{position:absolute;left:80px;top:230px;width:132px;height:78px;background:linear-gradient(135deg,#2e6bff,#99bbff);border-radius:22px;transform:translateZ(44px);box-shadow:0 15px 20px #0008;transition:left 1.4s linear}.car::before{content:'';position:absolute;left:30px;top:10px;width:72px;height:28px;background:#bfe9ff;border-radius:15px}.car::after{content:'AB-123-CD';position:absolute;left:25px;bottom:5px;background:#fff;color:#111;padding:2px 8px;border-radius:4px;font-size:13px;font-weight:bold}.wheel{position:absolute;width:26px;height:26px;border-radius:50%;background:#111;border:4px solid #777;bottom:-9px}.wheel.a{left:16px}.wheel.b{right:16px}.gate-text{position:absolute;left:620px;top:330px;transform:translateZ(25px);font-weight:bold;color:#fff}.state-badge{position:absolute;right:18px;top:18px;padding:10px 15px;border-radius:999px;background:#0008;border:1px solid #5573a8;color:#fff;font-weight:bold}.panel{background:linear-gradient(180deg,#121d3b,#0c1428);border:1px solid #30446f;border-radius:24px;padding:18px;box-shadow:0 20px 60px #0007}.panel h2{margin:0 0 10px;color:#fff}.status{padding:13px;border-radius:16px;background:#07101f;border:1px solid #314b75;margin:12px 0}.status strong{color:var(--cyan)}button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:14px;font-weight:800;cursor:pointer;color:#07101f;background:linear-gradient(90deg,#27d6ff,#45ff8a);box-shadow:0 8px 18px #0006}button.secondary{background:linear-gradient(90deg,#ffd166,#ff9f1c)}button.danger{background:linear-gradient(90deg,#ff4d6d,#ff8fab)}button.ghost{background:#1b2a50;color:#d7e6ff;border:1px solid #405b91}.timeline{display:grid;gap:8px;margin-top:10px}.step{display:flex;gap:10px;align-items:center;padding:9px;border-radius:12px;background:#0a1328;color:#90a2c3;border:1px solid #253b67}.step.active{color:#fff;border-color:var(--cyan);box-shadow:0 0 12px #27d6ff55}.dot{width:13px;height:13px;border-radius:50%;background:#3e506f}.step.active .dot{background:var(--cyan);box-shadow:0 0 16px var(--cyan)}.log{height:140px;overflow:auto;background:#050914;border:1px solid #293c65;border-radius:14px;padding:10px;color:#d8e6ff;font-family:Consolas,monospace;font-size:13px}.legend{font-size:14px;color:#bcc9e6;line-height:1.45}.mini{font-size:12px;color:#9fb0d0}@keyframes pulse{50%{opacity:.7;transform:translateZ(15px) scale(1.08)}}@media(max-width:1050px){.app{grid-template-columns:1fr}.panel{order:-1}.scene{transform:translate(-50%,-48%) scale(.82) rotateX(58deg) rotateZ(-35deg)}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;app&quot;&gt;
+  &lt;main class=&quot;stage-wrap&quot;&gt;
+    &lt;div class=&quot;title&quot;&gt;&lt;h1&gt;Simulateur 3D – Barrière Automatique&lt;/h1&gt;&lt;p&gt;TP STI2D SIN : détection véhicule, analyse plaque, commande servo et fermeture automatique&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;state-badge&quot; id=&quot;stateBadge&quot;&gt;État : ATTENTE&lt;/div&gt;
+    &lt;div class=&quot;scene&quot;&gt;
+      &lt;div class=&quot;floor&quot;&gt;&lt;/div&gt;&lt;div class=&quot;road-line&quot;&gt;&lt;/div&gt;&lt;div class=&quot;zone&quot;&gt;&lt;/div&gt;&lt;div class=&quot;zone-label&quot;&gt;Zone de détection F5-250&lt;/div&gt;
+      &lt;div class=&quot;beam&quot; id=&quot;beam&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;arduino&quot;&gt;&lt;b&gt;Arduino UNO&lt;/b&gt;&lt;/div&gt;
+      &lt;div class=&quot;wire w1&quot;&gt;&lt;/div&gt;&lt;div class=&quot;wire w2&quot;&gt;&lt;/div&gt;&lt;div class=&quot;wire w3&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;sensor&quot;&gt;&lt;/div&gt;&lt;div class=&quot;camera&quot;&gt;&lt;/div&gt;&lt;div class=&quot;cam-ray&quot; id=&quot;camRay&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;barrier-base&quot;&gt;&lt;/div&gt;&lt;div class=&quot;barrier-arm&quot; id=&quot;arm&quot;&gt;&lt;/div&gt;&lt;div class=&quot;gate-text&quot;&gt;Servo barrière&lt;/div&gt;
+      &lt;div class=&quot;led green&quot; id=&quot;greenLed&quot;&gt;&lt;/div&gt;&lt;div class=&quot;led red&quot; id=&quot;redLed&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;car&quot; id=&quot;car&quot;&gt;&lt;span class=&quot;wheel a&quot;&gt;&lt;/span&gt;&lt;span class=&quot;wheel b&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+  &lt;aside class=&quot;panel&quot;&gt;
+    &lt;h2&gt;Commande de simulation&lt;/h2&gt;
+    &lt;div class=&quot;status&quot;&gt;État courant : &lt;strong id=&quot;stateText&quot;&gt;ATTENTE&lt;/strong&gt;&lt;br&gt;&lt;span id=&quot;explain&quot;&gt;Le système attend l’arrivée d’un véhicule.&lt;/span&gt;&lt;/div&gt;
+    &lt;button onclick=&quot;runScenario(true)&quot;&gt;▶ Lancer : plaque autorisée&lt;/button&gt;
+    &lt;button class=&quot;danger&quot; onclick=&quot;runScenario(false)&quot;&gt;▶ Lancer : plaque refusée&lt;/button&gt;
+    &lt;button class=&quot;secondary&quot; onclick=&quot;manualToggle()&quot;&gt;↕ Ouvrir/Fermer manuellement&lt;/button&gt;
+    &lt;button class=&quot;ghost&quot; onclick=&quot;resetSim()&quot;&gt;⟲ Réinitialiser&lt;/button&gt;
+    &lt;h2&gt;Diagramme d’états&lt;/h2&gt;
+    &lt;div class=&quot;timeline&quot; id=&quot;steps&quot;&gt;
+      &lt;div class=&quot;step active&quot; data-s=&quot;ATTENTE&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;ATTENTE&lt;/div&gt;
+      &lt;div class=&quot;step&quot; data-s=&quot;ANALYSE_PLAQUE&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;ANALYSE_PLAQUE&lt;/div&gt;
+      &lt;div class=&quot;step&quot; data-s=&quot;OUVERTURE&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;OUVERTURE&lt;/div&gt;
+      &lt;div class=&quot;step&quot; data-s=&quot;PASSAGE_VEHICULE&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;PASSAGE_VEHICULE&lt;/div&gt;
+      &lt;div class=&quot;step&quot; data-s=&quot;FERMETURE&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;FERMETURE&lt;/div&gt;
+      &lt;div class=&quot;step&quot; data-s=&quot;REFUS_ENTREE&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;REFUS_ENTREE&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;h2&gt;Composants du TP&lt;/h2&gt;
+    &lt;p class=&quot;legend&quot;&gt;• Capteur F5-250 : détection jusqu’à 250 cm&lt;br&gt;• Caméra : vérification de plaque&lt;br&gt;• Arduino Uno : logique de contrôle&lt;br&gt;• Servomoteur : ouverture/fermeture de la barrière&lt;br&gt;• LED verte : accès autorisé&lt;br&gt;• LED rouge : accès refusé&lt;/p&gt;
+    &lt;h2&gt;Journal&lt;/h2&gt;&lt;div class=&quot;log&quot; id=&quot;log&quot;&gt;&lt;/div&gt;&lt;p class=&quot;mini&quot;&gt;Astuce : utilisez ce simulateur en vidéoprojection pour expliquer la chaîne d’information et la chaîne d’énergie.&lt;/p&gt;
+  &lt;/aside&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const car=document.getElementById('car'),arm=document.getElementById('arm'),greenLed=document.getElementById('greenLed'),redLed=document.getElementById('redLed'),stateText=document.getElementById('stateText'),stateBadge=document.getElementById('stateBadge'),explain=document.getElementById('explain'),logBox=document.getElementById('log'),camRay=document.getElementById('camRay'),beam=document.getElementById('beam');
+let busy=false,opened=false; const sleep=ms=&gt;new Promise(r=&gt;setTimeout(r,ms));
+const descriptions={ATTENTE:'Le système attend l’arrivée d’un véhicule.',ANALYSE_PLAQUE:'Le capteur détecte le véhicule et la caméra analyse la plaque.',OUVERTURE:'Plaque valide : l’Arduino commande le servomoteur pour ouvrir la barrière.',PASSAGE_VEHICULE:'La voiture traverse la zone pendant que la barrière reste ouverte.',FERMETURE:'La zone devient libre : la barrière se referme automatiquement.',REFUS_ENTREE:'Plaque refusée : la barrière reste fermée et la LED rouge s’allume.'};
+function setState(s){stateText.textContent=s;stateBadge.textContent='État : '+s;explain.textContent=descriptions[s];document.querySelectorAll('.step').forEach(e=&gt;e.classList.toggle('active',e.dataset.s===s));log('&gt; '+s+' — '+descriptions[s]);}
+function log(t){logBox.innerHTML+=t+'&lt;br&gt;';logBox.scrollTop=logBox.scrollHeight;}
+function setOpen(v){opened=v;arm.classList.toggle('open',v)}
+function resetSim(){busy=false;car.style.left='80px';setOpen(false);greenLed.classList.remove('on');redLed.classList.remove('on');camRay.style.opacity=.2;beam.style.opacity=.35;logBox.innerHTML='';setState('ATTENTE')}
+function manualToggle(){setOpen(!opened);log(opened?'&gt; Ouverture manuelle de la barrière':'&gt; Fermeture manuelle de la barrière')}
+async function runScenario(valid){if(busy)return;busy=true;resetSim();busy=true;log('Démarrage du scénario : plaque '+(valid?'autorisée':'refusée'));await sleep(400);car.style.left='300px';await sleep(1500);setState('ANALYSE_PLAQUE');camRay.style.opacity=.65;beam.style.opacity=.8;await sleep(1600);if(valid){greenLed.classList.add('on');setState('OUVERTURE');setOpen(true);await sleep(1500);setState('PASSAGE_VEHICULE');car.style.left='570px';await sleep(1500);car.style.left='760px';await sleep(900);setState('FERMETURE');setOpen(false);await sleep(1200);greenLed.classList.remove('on');car.style.left='850px';setState('ATTENTE');log('Cycle terminé : véhicule autorisé passé.')}else{redLed.classList.add('on');setState('REFUS_ENTREE');await sleep(2200);redLed.classList.remove('on');camRay.style.opacity=.2;beam.style.opacity=.35;setState('ATTENTE');log('Cycle terminé : accès interdit.')}busy=false}
+resetSim();
+&lt;/script&gt;
+
+&lt;div style=&quot;
+position:fixed;
+bottom:10px;
+left:50%;
+transform:translateX(-50%);
+font-family:Arial;
+font-size:20px;
+font-weight:bold;
+color:white;
+background:rgba(0,0,0,0.6);
+padding:8px 20px;
+border-radius:12px;
+z-index:9999;
+box-shadow:0 0 10px #000;&quot;&gt;
+Lycée ORT 2026
+&lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+    </div>
+    
+
+<div class="footer">Dr.BLORFAN</div>
+
+<script>
+function showTab(index){
+    let tabs=document.querySelectorAll('.tab-content');
+    let btns=document.querySelectorAll('.tab-btn');
+
+    tabs.forEach(t=>t.style.display='none');
+    btns.forEach(b=>b.classList.remove('active'));
+
+    document.getElementById('tab'+index).style.display='block';
+    btns[index].classList.add('active');
+}
+</script>
+
+</body>
+</html>
